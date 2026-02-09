@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise for Krishna Devi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Georgia', serif; text-align: center; margin: 0; overflow-x: hidden; }
+        
+        /* बैलून एनीमेशन */
+        #balloon-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: #000; z-index: 999; cursor: pointer; }
+        .balloon { width: 150px; height: 180px; background: #ff4757; border-radius: 50%; position: relative; animation: float 3s infinite ease-in-out; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2); }
+        .balloon::before { content: ""; position: absolute; bottom: -15px; left: 70px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 15px solid #ff4757; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* महादेव और विशेज सेक्शन */
+        #main-content { display: none; padding: 20px; animation: fadeIn 2s; }
+        .name-style { font-size: 2.5rem; color: #ffd700; text-shadow: 0 0 15px #ffd700; margin-top: 20px; font-weight: bold; }
+        
+        .shiv-img { width: 90%; max-width: 400px; border-radius: 20px; border: 3px solid #ffd700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.5); margin: 20px 0; }
+        
+        .message-box { background: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 15px; border: 1px solid #ffd700; max-width: 500px; margin: auto; line-height: 1.8; }
+        .wish-text { color: #00ffcc; font-size: 1.2rem; }
+        
+        /* रिप्लाई बटन */
+        .reply-btn { display: inline-block; margin-top: 30px; padding: 15px 40px; background: linear-gradient(45deg, #25d366, #128c7e); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.2rem; box-shadow: 0 10px 20px rgba(0,0,0,0.5); transition: 0.3s; }
+        .reply-btn:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <div id="balloon-container" onclick="popBalloon()">
+        <div>
+            <div class="balloon"></div>
+            <p style="margin-top: 20px; color: gold;">इसे फोड़कर अपना सरप्राइज देखें 👆</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="animate__animated animate__zoomIn name-style">Hii Krishna Devi Rabha ✨</div>
+        
+        <img src="https://img.freepik.com/premium-photo/god-shiva-statue-with-glowing-eyes-light-effect-background_917506-16629.jpg" class="shiv-img" alt="Mahadev">
+
+        <div class="message-box animate__animated animate__fadeInUp">
+            <p class="wish-text">
+                <span style="font-size: 1.5rem; color: gold;">🔱 महाशिवरात्रि की शुभकामनाएँ 🔱</span><br><br>
+                कृष्णा देवी, आपको महाशिवरात्रि के लिए ढेर सारी शुभकामनाएँ।<br><br>
+                भगवान शिव आपको और आपके परिवार को हमेशा हर संकट से बचाकर रखें और आप सभी को सदा खुशहाल रखें।<br><br>
+                <b style="color: #ff4500;">हर हर महादेव!</b>
+            </p>
+            
+            <p style="font-size: 0.9rem; color: #aaa;">अगर आपको ये शुभकामनाएँ पसंद आईं, तो नीचे क्लिक करें।</p>
+            
+            <a href="https://wa.me/917099517202?text=Happy%20Maha%20Shivaratri%20🔱" class="reply-btn">Reply kijiye ✨</a>
+        </div>
+        
+        <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.5;">Always there for you - Biswajit</p>
+    </div>
+
+    <audio id="popSound" src="https://www.soundjay.com/misc/sounds/balloon-pop-1.mp3"></audio>
+
+    <script>
+        function popBalloon() {
+            // धमाके की आवाज़
+            document.getElementById('popSound').play();
+            
+            // बैलून हटाकर कंटेंट दिखाना
+            document.getElementById('balloon-container').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
